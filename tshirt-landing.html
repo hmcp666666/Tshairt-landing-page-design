@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>একদিনের কসাই টি-শার্ট ডিজাইন</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0000;
+      --red-dark: #3d0000;
+      --red-mid: #6b0000;
+      --red-accent: #c0000a;
+      --white: #ffffff;
+      --gold: #d4af37;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 60% 30%, var(--red-mid) 0%, var(--red-dark) 35%, var(--black) 70%);
+      font-family: 'Rajdhani', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Atmospheric background particles */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--red-accent);
+      opacity: 0;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 0.15; }
+      90%  { opacity: 0.05; }
+      100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+    }
+
+    /* Scanline overlay */
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 3px,
+        rgba(0,0,0,0.07) 3px,
+        rgba(0,0,0,0.07) 4px
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Corner decorations */
+    .corner {
+      position: fixed;
+      width: 80px;
+      height: 80px;
+      border-color: var(--red-accent);
+      border-style: solid;
+      opacity: 0.5;
+      z-index: 2;
+      animation: cornerPulse 3s ease-in-out infinite;
+    }
+    .corner-tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+    .corner-tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+    .corner-bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+    .corner-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+    @keyframes cornerPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.8; }
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      margin-bottom: 10px;
+      animation: fadeSlideDown 1s ease both;
+    }
+
+    .header h1 {
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: clamp(22px, 4vw, 46px);
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--white);
+      text-shadow: 0 0 30px var(--red-accent), 0 0 60px rgba(192,0,10,0.4);
+    }
+
+    .header h1 span {
+      color: var(--red-accent);
+    }
+
+    .header .tagline {
+      font-size: 13px;
+      letter-spacing: 5px;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Main showcase area */
+    .showcase {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Glow ring behind shirt */
+    .shirt-glow {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(192,0,10,0.22) 0%, transparent 70%);
+      animation: glowPulse 2s ease-in-out infinite;
+      z-index: 9;
+      pointer-events: none;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.6; }
+      50% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* T-shirt container */
+    .shirt-wrapper {
+      position: relative;
+      width: 360px;
+      height: 360px;
+      z-index: 10;
+      animation: fadeSlideUp 1.2s ease both 0.3s;
+      filter: drop-shadow(0 20px 60px rgba(192,0,10,0.5)) drop-shadow(0 0 30px rgba(0,0,0,0.9));
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Real T-Shirt image */
+    .shirt-img {
+      width: 100%;
+      height: auto%;
+      object-fit: contain;
+      display: block;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Design image on shirt — chest area overlay */
+    .design-layer {
+      position: absolute;
+      top: 27%;
+      left: 24%;
+      width: 53%;
+      height: 38%;
+      border-radius: 6px;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .design-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      mix-blend-mode: darken;
+      position: absolute;
+      top: 0; left: 0;
+      opacity: 0;
+      transition: none;
+    }
+
+    .design-img.active  { opacity: 1; }
+    .design-img.fadeout { animation: imgFadeOut 0.35s ease forwards; }
+    .design-img.fadein  { animation: imgFadeIn  0.35s ease forwards; }
+
+    @keyframes imgFadeOut {
+      from { opacity: 1; transform: scale(1); }
+      to   { opacity: 0; transform: scale(0.9); }
+    }
+
+    @keyframes imgFadeIn {
+      from { opacity: 0; transform: scale(1.06); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* Code display */
+    .code-display {
+      position: relative;
+      z-index: 10;
+      margin-top: 18px;
+      text-align: center;
+      animation: fadeSlideUp 1.4s ease both 0.6s;
+    }
+
+    .code-label {
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.35);
+      font-family: 'Hind Siliguri', sans-serif;
+      margin-bottom: 6px;
+    }
+
+    .code-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 8vw, 72px);
+      letter-spacing: 6px;
+      color: var(--white);
+      text-shadow:
+        0 0 20px var(--red-accent),
+        0 0 50px rgba(192,0,10,0.6),
+        0 2px 0 rgba(0,0,0,0.8);
+      transition: all 0.3s ease;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .code-text.flash {
+      animation: codeFlash 0.4s ease;
+    }
+
+    @keyframes codeFlash {
+      0%   { opacity: 0; transform: translateY(10px) scale(0.95); }
+      60%  { opacity: 1; transform: translateY(-3px) scale(1.03); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      position: relative;
+      z-index: 10;
+      width: 260px;
+      margin-top: 14px;
+      animation: fadeSlideUp 1.5s ease both 0.8s;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 2px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--red-accent), #ff3333);
+      border-radius: 2px;
+      box-shadow: 0 0 10px var(--red-accent);
+      transition: width 0.1s linear;
+    }
+
+    /* Thumbnail strip */
+    .thumb-strip {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 5px;
+      margin-top: 16px;
+      overflow: hidden;
+      max-width: 320px;
+      animation: fadeSlideUp 1.6s ease both 1s;
+    }
+
+    .thumb {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1.5px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.3s, transform 0.2s;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      mix-blend-mode: darken;
+      filter: invert(1) brightness(0.5);
+    }
+
+    .thumb.active-thumb {
+      border-color: var(--red-accent);
+      transform: scale(1.2);
+      box-shadow: 0 0 8px var(--red-accent);
+    }
+
+    /* Floating side text */
+    .side-label {
+      position: fixed;
+      left: 24px;
+      top: 50%;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: center;
+      font-size: 10px;
+      letter-spacing: 6px;
+      color: rgba(255,255,255,0.15);
+      text-transform: uppercase;
+      z-index: 5;
+    }
+
+    .side-label-r {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%) rotate(90deg);
+      font-size: 10px;
+      letter-spacing: 6px;
+      color: rgba(255,255,255,0.15);
+      text-transform: uppercase;
+      z-index: 5;
+    }
+
+    /* Count indicator dots */
+    .dots-wrap {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      gap: 6px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 320px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      transition: background 0.3s, box-shadow 0.3s;
+      cursor: pointer;
+    }
+
+    .dot.active-dot {
+      background: var(--red-accent);
+      box-shadow: 0 0 6px var(--red-accent);
+    }
+
+    /* Shirt hover animation */
+    .shirt-wrapper:hover {
+      animation: shirtBob 1s ease-in-out infinite;
+    }
+
+    @keyframes shirtBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      25%  { transform: translateY(-6px) rotate(-0.5deg); }
+      75%  { transform: translateY(-3px) rotate(0.5deg); }
+    }
+
+    @media (max-height: 700px) {
+      .shirt-wrapper { width: 260px; height: 260px; }
+      .shirt-glow { width: 280px; height: 280px; }
+      .thumb-strip { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background particles -->
+  <div class="bg-layer" id="particles"></div>
+  <div class="scanlines"></div>
+
+  <!-- Corner accents -->
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <span class="side-label">EXCLUSIVE DESIGNS</span>
+  <span class="side-label-r">PREMIUM COLLECTION</span>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>একদিনের কসাই <span>টি-শার্ট ডিজাইন</span></h1>
+    <p class="tagline">HM Computer &amp; Printers · Premium T-Shirt Collection · Limited Edition</p>
+  </div>
+
+  <!-- Showcase -->
+  <div class="showcase">
+    <div class="shirt-glow"></div>
+
+    <div class="shirt-wrapper" id="shirtWrapper">
+      <!-- Real T-Shirt Image -->
+      <img class="shirt-img" src="tshirt.png" alt="White T-Shirt"/>
+
+      <!-- Design image layer positioned over shirt -->
+      <div class="design-layer">
+        <img class="design-img active" id="imgA" src="" alt="Design"/>
+        <img class="design-img" id="imgB" src="" alt="Design"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Code display -->
+  <div class="code-display">
+    <div class="code-label">ডিজাইন কোড</div>
+    <div class="code-text" id="codeText">1D-HM001</div>
+  </div>
+
+  <!-- Progress bar -->
+  <div class="progress-wrap">
+    <div class="progress-info">
+      <span id="designNum">01 / 42</span>
+      <span>AUTO ROTATE</span>
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Dots -->
+  <div class="dots-wrap" id="dotsWrap"></div>
+
+  <script>
+    // ── Config ──────────────────────────────────────────────
+    const TOTAL   = 42;
+    const INTERVAL = 3000; // ms — প্রতিটি ডিজাইন ৩ সেকেন্ড দেখাবে
+    const CODES   = Array.from({length: TOTAL}, (_, i) => {
+      const n = String(i + 1).padStart(3, '0');
+      return `1D-HM${n}`;
+    });
+    const IMGS    = Array.from({length: TOTAL}, (_, i) => `${i + 1}.png`);
+
+    let current  = 0;
+    let timer    = null;
+    let progTimer = null;
+    let progVal  = 0;
+
+    const imgA       = document.getElementById('imgA');
+    const imgB       = document.getElementById('imgB');
+    const codeText   = document.getElementById('codeText');
+    const designNum  = document.getElementById('designNum');
+    const progressFill = document.getElementById('progressFill');
+    const dotsWrap   = document.getElementById('dotsWrap');
+
+    let activeEl = imgA;
+    let hiddenEl = imgB;
+
+    // ── Dots ─────────────────────────────────────────────────
+    for (let i = 0; i < TOTAL; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === 0 ? ' active-dot' : '');
+      d.addEventListener('click', () => goTo(i));
+      dotsWrap.appendChild(d);
+    }
+
+    function getDots() { return dotsWrap.querySelectorAll('.dot'); }
+
+    // ── Transition ───────────────────────────────────────────
+    let isAnimating = false;
+
+    function goTo(idx) {
+      if (isAnimating) return;
+      isAnimating = true;
+
+      const dots = getDots();
+      dots[current].classList.remove('active-dot');
+      current = ((idx % TOTAL) + TOTAL) % TOTAL;
+
+      // Update UI immediately
+      codeText.classList.remove('flash');
+      void codeText.offsetWidth;
+      codeText.textContent = CODES[current];
+      codeText.classList.add('flash');
+      designNum.textContent = String(current + 1).padStart(2,'0') + ' / 42';
+      dots[current].classList.add('active-dot');
+      resetProgress();
+
+      // Step 1: Fade OUT active image
+      activeEl.classList.remove('active');
+      activeEl.classList.add('fadeout');
+
+      setTimeout(() => {
+        activeEl.classList.remove('fadeout');
+
+        // hiddenEl already has the image preloaded from previous transition
+        // Step 2: Fade IN new image
+        hiddenEl.classList.add('fadein');
+
+        setTimeout(() => {
+          hiddenEl.classList.remove('fadein');
+          hiddenEl.classList.add('active');
+
+          // Swap refs
+          [activeEl, hiddenEl] = [hiddenEl, activeEl];
+
+          // ✅ Preload NEXT image NOW — gives full 3s to load before it's needed
+          const nextIdx = (current + 1) % TOTAL;
+          hiddenEl.src = IMGS[nextIdx];
+
+          isAnimating = false;
+        }, 350);
+
+      }, 350);
+    }
+
+    function next() { goTo(current + 1); }
+
+    // ── Progress bar ─────────────────────────────────────────
+    const TICK = 50;
+    function resetProgress() {
+      clearInterval(progTimer);
+      progVal = 0;
+      progressFill.style.width = '0%';
+      progTimer = setInterval(() => {
+        progVal += (TICK / INTERVAL) * 100;
+        if (progVal >= 100) progVal = 100;
+        progressFill.style.width = progVal + '%';
+      }, TICK);
+    }
+
+    // ── Auto rotate ──────────────────────────────────────────
+    function startAuto() {
+      clearInterval(timer); // পুরনো interval বাতিল করে নতুন শুরু
+      timer = setInterval(next, INTERVAL);
+    }
+
+    // ── Particles ────────────────────────────────────────────
+    function createParticles() {
+      const wrap = document.getElementById('particles');
+      for (let i = 0; i < 22; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 5 + 2;
+        p.style.cssText = `
+          width:${size}px; height:${size}px;
+          left:${Math.random()*100}%;
+          animation-duration:${6 + Math.random()*8}s;
+          animation-delay:${Math.random()*8}s;
+        `;
+        wrap.appendChild(p);
+      }
+    }
+
+    // ── Init ─────────────────────────────────────────────────
+    function init() {
+      createParticles();
+
+      // imgA = ১ম ছবি (সাথে সাথে দেখাবে)
+      imgA.src = IMGS[0];
+      imgA.classList.add('active');
+
+      // imgB = ২য় ছবি প্রিলোড (transition এর আগেই লোড হয়ে থাকবে)
+      imgB.src = IMGS[1];
+
+      codeText.textContent = CODES[0];
+      getDots()[0].classList.add('active-dot');
+
+      resetProgress();
+      startAuto();
+    }
+
+    init();
+
+    // Pause on hover
+    const wrapper = document.getElementById('shirtWrapper');
+    wrapper.addEventListener('mouseenter', () => { clearInterval(timer); clearInterval(progTimer); });
+    wrapper.addEventListener('mouseleave', () => { resetProgress(); startAuto(); });
+  </script>
+</body>
+</html>
